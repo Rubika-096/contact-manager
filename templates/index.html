@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Manager</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Contact Manager</h1>
+        <p class="subtitle">Manage your contacts in one place</p>
+
+        <!-- Add Contact Form -->
+        <div class="form-section">
+
+            <h2>Add New Contact</h2>
+
+            <form action="/add" method="POST">
+
+                <input type="text"
+                       name="name"
+                       placeholder="Enter full name"
+                       required>
+
+                <input type="tel"
+                       name="phone"
+                       placeholder="Enter phone number"
+                       required>
+
+                <input type="email"
+                       name="email"
+                       placeholder="Enter email address">
+
+                <button type="submit">Add Contact</button>
+
+            </form>
+
+        </div>
+
+        <!-- Search Contacts -->
+        <div class="search-section">
+
+            <h2>My Contacts</h2>
+
+            <form action="/" method="GET">
+
+                <input type="text"
+                       name="search"
+                       placeholder="Search by name or phone"
+                       value="{{ search }}">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </div>
+
+        <!-- Display Contacts -->
+        <div class="contacts-section">
+
+            {% if contacts %}
+
+                {% for contact in contacts %}
+
+                    <div class="contact-card">
+
+                        <div class="contact-info">
+
+                            <h3>{{ contact.name }}</h3>
+
+                            <p>Phone: {{ contact.phone }}</p>
+
+                            <p>Email: {{ contact.email or 'Not provided' }}</p>
+
+                        </div>
+
+                        <a href="/delete/{{ contact.id }}"
+                           class="delete-btn"
+                           onclick="return confirm('Delete this contact?')">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">No contacts found.</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
